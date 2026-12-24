@@ -33,6 +33,9 @@ preferred-citation:
   type: article
   title: "Padding to k: A Minimum Count in the Schema Makes Open-Weight Models Pad Their Extraction Lists"
   year: 2026
+  journal: "arXiv preprint arXiv:2610.30997"
+  doi: "10.48550/arXiv.2610.30997"
+  url: "https://arxiv.org/abs/2610.30997"
   authors:
     - family-names: Barali
       given-names: Abhishek
