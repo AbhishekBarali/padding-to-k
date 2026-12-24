@@ -10,14 +10,14 @@
 St. Xavier's College, Maitighar, Kathmandu (Tribhuvan University), Nepal
 
 [![Paper](https://img.shields.io/badge/paper-PDF-b31b1b)](paper/padding-to-k.pdf)
-[![arXiv](https://img.shields.io/badge/arXiv-coming%20soon-lightgrey)](#citation)
+[![arXiv](https://img.shields.io/badge/arXiv-2610.30997-b31b1b)](https://arxiv.org/abs/2610.30997)
 [![Preregistered on OSF](https://img.shields.io/badge/preregistered-OSF-0a7d8c)](https://osf.io/e4r9f)
 [![checks](https://github.com/AbhishekBarali/padding-to-k/actions/workflows/checks.yml/badge.svg)](https://github.com/AbhishekBarali/padding-to-k/actions/workflows/checks.yml)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab)](requirements.txt)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-yellow)](LICENSE)
 [![Data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-ef9421)](LICENSE-DATA.md)
 
-[Paper](paper/padding-to-k.pdf) · [Preregistration](https://osf.io/e4r9f) ·
+[arXiv](https://arxiv.org/abs/2610.30997) · [Paper PDF](paper/padding-to-k.pdf) · [Preregistration](https://osf.io/e4r9f) ·
 [All results](analysis/full/RESULTS.md) · [Benchmark data](data/README.md) ·
 [Reproduce](#check-and-reproduce) · [Cite](#citation)
 
@@ -73,11 +73,12 @@ a reference.
 
 <sub>Eight GPU models pooled, documents with fewer true items than asked for (*n* < *k*), *k* = 3 and 5.</sub>
 
-- **Models treat the count as a target.** A minimum shown in the schema, but not enforced, raises the share
+- **Many models drift toward the count.** A minimum shown in the schema, but not enforced, raises the share
   of lists longer than the true count from 34.5% to 55.4%. Six of the eight GPU models and all nine hosted
-  runs lengthen their lists.
+  runs lengthen their lists. Most lists still do not reach *k* exactly (35.5% do).
 - **The padding is hard to catch.** Most added entries are real text from the document, so about half of
-  them pass a check that each entry occurs in the source.
+  them pass a check that each entry occurs in the source (53.1%, against 80.6% of true items; post hoc,
+  [`POSTHOC.md`](analysis/posthoc/out/POSTHOC.md)).
 - **Common fixes help only partly.** Saying that fewer items are fine removes the effect on average but
   misses more true items; "up to *k*" in the prompt also raises over-counting; an "N/A" option under an
   enforced minimum still leaves half the lists padded; re-asking with the validation error makes padding
@@ -153,7 +154,9 @@ exploratory and keeps the registered models, requests and scoring. It adds three
 Amazon Bedrock, GPT-6 Sol and GPT-6 Luna on Azure) as a dated reference, a re-ask with the "fewer is fine"
 line, and two downstream checks: the decisions a pipeline makes from the list, and job-ad skills linked to
 ESCO. The results are in [`analysis/addendum1/RESULTS.md`](analysis/addendum1/RESULTS.md) and
-[`analysis/downstream/`](analysis/downstream/). Three registered files changed for it (`configs/models.yaml`,
+[`analysis/downstream/`](analysis/downstream/). In short, all three closed models lengthen their lists
+under a shown minimum (Grok 4.3 +1.47, GPT-6 Sol +0.96, GPT-6 Luna +0.56 entries over no count). The
+"fewer is fine" line reduces this but does not remove it (+0.91, +0.14 and +0.33). Three registered files changed for it (`configs/models.yaml`,
 `harness/retry_arm.py`, `harness/run.py`). They are declared in
 [`preregistration/changed-after-registration.json`](preregistration/changed-after-registration.json), with
 their registered originals kept, and `tools/check_frozen.py` checks them that way.
@@ -265,10 +268,14 @@ repository** button (from [`CITATION.cff`](CITATION.cff)) gives the same entry i
 
 ```bibtex
 @misc{barali2026padding,
-  title  = {Padding to $k$: A Minimum Count in the Schema Makes Open-Weight Models Pad Their Extraction Lists},
-  author = {Barali, Abhishek and Paudel, Aayush},
-  year   = {2026},
-  note   = {arXiv identifier to be added}
+  title         = {Padding to $k$: A Minimum Count in the Schema Makes Open-Weight Models Pad Their Extraction Lists},
+  author        = {Barali, Abhishek and Paudel, Aayush},
+  year          = {2026},
+  eprint        = {2610.30997},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  doi           = {10.48550/arXiv.2610.30997},
+  url           = {https://arxiv.org/abs/2610.30997}
 }
 ```
 
